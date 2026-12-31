@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1b1626">
+  <title>집안일 축구</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='13'>⚽</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="select" class="screen">
+    <header>
+      <h1>집안일 축구</h1>
+      <p>로봇이 못 뚫는 구역은 내가 뚫는다</p>
+    </header>
+    <canvas id="poster" class="pixels" role="img" aria-label="골대 앞을 막아선 수비수 세 명과 공"></canvas>
+    <ul id="matches"></ul>
+    <dl id="stats"></dl>
+  </main>
+
+  <main id="match" class="screen" hidden>
+    <video id="video" autoplay playsinline muted></video>
+    <canvas id="scene" class="pixels" role="img" aria-label="수비수, 공, 골대"></canvas>
+    <div class="hud">
+      <button id="leave" type="button">나가기</button>
+      <span id="clock"></span>
+      <span id="count"></span>
+    </div>
+    <div id="notice" hidden>
+      <span id="notice-text"></span>
+      <button id="retry" type="button">카메라 다시 켜기</button>
+    </div>
+    <div class="controls">
+      <p id="guide" aria-live="polite"></p>
+      <div id="progress" role="progressbar" aria-label="이번 구역을 닦은 정도" aria-valuemin="0" aria-valuemax="100" hidden><i></i><b></b></div>
+      <button id="touch" type="button" hidden>감지가 안 되면 손가락으로 닦기</button>
+      <button id="action" class="big" type="button">경기 시작</button>
+    </div>
+  </main>
+
+  <main id="result" class="screen" hidden>
+    <h2 tabindex="-1">골!</h2>
+    <p id="growth"></p>
+    <p id="time"></p>
+    <fieldset>
+      <legend>얼마나 재미있었나요?</legend>
+      <div id="fun"></div>
+      <p id="saved" aria-live="polite"></p>
+    </fieldset>
+    <button id="again" class="big" type="button">한 경기 더</button>
+    <button id="home" type="button">경기 선택으로</button>
+  </main>
+
+  <noscript>이 게임은 JavaScript가 필요해요.</noscript>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
